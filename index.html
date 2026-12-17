@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1424">
+<title>Diamond Ledger</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12l4 6-10 12L2 9z' fill='%2357c4d4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Loading -->
+<div id="boot" class="boot"><div class="boot-gem"></div><p>Loading your ledger…</p></div>
+
+<!-- Login / signup -->
+<div id="auth" class="auth hidden">
+  <aside class="auth-art">
+    <div class="auth-brand"><span class="logo-gem"></span><span>Diamond Ledger</span></div>
+    <svg class="auth-gem" viewBox="0 0 400 340" aria-hidden="true">
+      <defs>
+        <linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fdff"/><stop offset="1" stop-color="#7fd0de"/></linearGradient>
+        <linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7ecf4"/><stop offset="1" stop-color="#1f7f93"/></linearGradient>
+        <radialGradient id="ag3"><stop offset="0" stop-color="#57c4d4" stop-opacity=".35"/><stop offset="1" stop-color="#57c4d4" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="160" r="170" fill="url(#ag3)"/>
+      <ellipse cx="200" cy="312" rx="120" ry="12" fill="#000" opacity=".25"/>
+      <path d="M80 110 124 50h152l44 60-120 180z" fill="url(#ag2)"/>
+      <path d="M80 110h240L200 290z" fill="url(#ag1)" opacity=".92"/>
+      <path d="M124 50l32 60 44-60 44 60 32-60M156 110l44 180 44-180M80 110h76M244 110h76M156 110h88" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>
+      <path d="M156 110 200 50l44 60z" fill="#fff" opacity=".25"/>
+      <path d="M318 40l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff"/>
+      <path d="M70 200l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#9adbe6"/>
+      <path d="M340 220l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" opacity=".7"/>
+    </svg>
+    <div class="auth-copy">
+      <h1>Every carat, every rupee, in one ledger.</h1>
+      <ul>
+        <li>Buy from brokers or direct, sell from live stock</li>
+        <li>Broker commission, discounts and due dates worked out for you</li>
+        <li>Khata, rojmel and Excel reports for any period</li>
+      </ul>
+    </div>
+  </aside>
+  <main class="auth-main"><div class="auth-card" id="authForm"></div></main>
+</div>
+
+<!-- App -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-gem"></span><span id="brandName">Diamond Ledger</span></div>
+    <nav id="sideNav" class="side-nav" aria-label="Main"></nav>
+    <div id="userBox" class="user-box"></div>
+  </aside>
+  <main class="main">
+    <div id="demoBanner" class="demo-banner hidden">Demo mode — data is saved only in this browser. Add Supabase keys in <code>config.js</code> to go live.</div>
+    <header class="topbar">
+      <div class="tb-left"><span class="logo-gem sm-only"></span><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions" id="topActions"></div>
+      <button class="icon-btn sm-only" data-act="menu" aria-label="Menu"></button>
+      <div id="mMenu" class="m-menu hidden">
+        <a href="#parties" data-go="parties">Parties &amp; brokers</a>
+        <button data-act="settings">Settings</button>
+        <button data-act="logout">Log out</button>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+  <nav id="bottomNav" class="bottom-nav" aria-label="Main"></nav>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/main.js"></script>
+<script>document.querySelector('[data-act=menu]').innerHTML = icon('menu');</script>
+</body>
+</html>
